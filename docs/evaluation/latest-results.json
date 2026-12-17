@@ -1,0 +1,138 @@
+{
+  "executedAt": "2026-12-17T15:08:55.151Z",
+  "target": "https://chennai-civic-intelligence.vercel.app/api/analyze",
+  "model": "stack/qwen3-5-397b-1",
+  "totalCases": 6,
+  "passedCases": 6,
+  "passRate": "100%",
+  "avgLatencyMs": 3078,
+  "results": [
+    {
+      "id": "eval-01-tanglish-pothole",
+      "language": "Tanglish",
+      "passed": true,
+      "attempts": 1,
+      "categoryPass": true,
+      "deptPass": true,
+      "locationPass": true,
+      "latencyMs": 4544,
+      "model": "stack/qwen3-5-397b-1",
+      "predicted": {
+        "issue_category": "POTHOLE",
+        "location": "Anna Nagar",
+        "responsible_department": "Roads Department",
+        "urgency": "MEDIUM",
+        "confidence": 0.95,
+        "missing_information": [
+          "street_or_landmark"
+        ]
+      }
+    },
+    {
+      "id": "eval-02-tanglish-waterlogging",
+      "language": "Tanglish",
+      "passed": true,
+      "attempts": 1,
+      "categoryPass": true,
+      "deptPass": true,
+      "locationPass": true,
+      "latencyMs": 2337,
+      "model": "stack/qwen3-5-397b-1",
+      "predicted": {
+        "issue_category": "WATERLOGGING",
+        "location": "Velachery",
+        "responsible_department": "Storm Water Drain Department",
+        "urgency": "MEDIUM",
+        "confidence": 0.92,
+        "missing_information": [
+          "street_or_landmark",
+          "severity_or_duration_of_stagnation"
+        ]
+      }
+    },
+    {
+      "id": "eval-03-english-streetlight",
+      "language": "English",
+      "passed": true,
+      "attempts": 1,
+      "categoryPass": true,
+      "deptPass": true,
+      "locationPass": true,
+      "latencyMs": 2390,
+      "model": "stack/qwen3-5-397b-1",
+      "predicted": {
+        "issue_category": "STREETLIGHT",
+        "location": "T Nagar",
+        "responsible_department": "Electrical & Street Lighting Department",
+        "urgency": "MEDIUM",
+        "confidence": 0.95,
+        "missing_information": [
+          "street_or_landmark"
+        ]
+      }
+    },
+    {
+      "id": "eval-04-tamil-garbage",
+      "language": "Tamil",
+      "passed": true,
+      "attempts": 2,
+      "categoryPass": true,
+      "deptPass": true,
+      "locationPass": true,
+      "latencyMs": 2420,
+      "model": "stack/qwen3-5-397b-1",
+      "predicted": {
+        "issue_category": "GARBAGE_COLLECTION",
+        "location": "Adyar Gandhi Nagar 3rd Street",
+        "responsible_department": "Solid Waste Management Department",
+        "urgency": "HIGH",
+        "confidence": 0.95,
+        "missing_information": []
+      }
+    },
+    {
+      "id": "eval-05-missing-location-garbage",
+      "language": "English",
+      "passed": true,
+      "attempts": 1,
+      "categoryPass": true,
+      "deptPass": true,
+      "locationPass": true,
+      "latencyMs": 2243,
+      "model": "stack/qwen3-5-397b-1",
+      "predicted": {
+        "issue_category": "GARBAGE_COLLECTION",
+        "location": null,
+        "responsible_department": "Solid Waste Management Department",
+        "urgency": "MEDIUM",
+        "confidence": 0.9,
+        "missing_information": [
+          "location",
+          "street_or_landmark"
+        ]
+      }
+    },
+    {
+      "id": "eval-06-missing-location-water",
+      "language": "English",
+      "passed": true,
+      "attempts": 1,
+      "categoryPass": true,
+      "deptPass": true,
+      "locationPass": true,
+      "latencyMs": 4533,
+      "model": "stack/qwen3-5-397b-1",
+      "predicted": {
+        "issue_category": "WATER_SUPPLY",
+        "location": null,
+        "responsible_department": "Chennai Metro Water Supply & Sewerage Board (CMWSSB)",
+        "urgency": "MEDIUM",
+        "confidence": 0.95,
+        "missing_information": [
+          "location",
+          "street_or_landmark"
+        ]
+      }
+    }
+  ]
+}

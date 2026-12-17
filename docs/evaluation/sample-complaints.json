@@ -1,0 +1,56 @@
+[
+  {
+    "id": "eval-01-tanglish-pothole",
+    "language": "Tanglish",
+    "complaintText": "Anna Nagar la road full ah potholes irukku.",
+    "expectedCategories": ["POTHOLE", "ROAD_DAMAGE"],
+    "expectedLocation": "Anna Nagar",
+    "expectedDepartment": "Roads Department",
+    "expectNullLocation": false
+  },
+  {
+    "id": "eval-02-tanglish-waterlogging",
+    "language": "Tanglish",
+    "complaintText": "Velachery la rain water stagnation.",
+    "expectedCategories": ["WATERLOGGING", "DRAINAGE"],
+    "expectedLocation": "Velachery",
+    "expectedDepartment": "Storm Water Drain Department",
+    "expectNullLocation": false
+  },
+  {
+    "id": "eval-03-english-streetlight",
+    "language": "English",
+    "complaintText": "Street light not working near T Nagar.",
+    "expectedCategories": ["STREETLIGHT"],
+    "expectedLocation": "T. Nagar",
+    "expectedDepartment": "Electrical & Street Lighting Department",
+    "expectNullLocation": false
+  },
+  {
+    "id": "eval-04-tamil-garbage",
+    "language": "Tamil",
+    "complaintText": "அடையாறு காந்தி நகர் 3வது தெருவில் குப்பை 4 நாட்களாக அள்ளப்படவில்லை.",
+    "expectedCategories": ["GARBAGE_COLLECTION"],
+    "expectedLocation": "Adyar",
+    "expectedDepartment": "Solid Waste Management Department",
+    "expectNullLocation": false
+  },
+  {
+    "id": "eval-05-missing-location-garbage",
+    "language": "English",
+    "complaintText": "Garbage has not been collected for three days.",
+    "expectedCategories": ["GARBAGE_COLLECTION"],
+    "expectedLocation": null,
+    "expectedDepartment": "Solid Waste Management Department",
+    "expectNullLocation": true
+  },
+  {
+    "id": "eval-06-missing-location-water",
+    "language": "English",
+    "complaintText": "Water supply is not available in our area.",
+    "expectedCategories": ["WATER_SUPPLY"],
+    "expectedLocation": null,
+    "expectedDepartment": "Chennai Metro Water Supply & Sewerage Board (CMWSSB)",
+    "expectNullLocation": true
+  }
+]

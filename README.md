@@ -1,8 +1,12 @@
+![Chennai Civic Intelligence — AI-Powered Smart Civic Complaint Platform](docs/banner.png)
+
 # Chennai Civic Intelligence
 
 ### *Your Voice. Our City. Smarter Governance.*
 
-**Live Production App:** https://chennai-civic-intelligence.vercel.app/
+**Live Production App:** https://chennai-civic-intelligence.vercel.app/  
+**Demo Video (720p MP4 · 61s):** [`docs/demo/chennai-civic-intelligence-demo.mp4`](docs/demo/chennai-civic-intelligence-demo.mp4) · **Narrated Version (77s):** [`docs/demo/chennai-civic-intelligence-demo-with-audio.mp4`](docs/demo/chennai-civic-intelligence-demo-with-audio.mp4)  
+**Model Card & Reproducible Evaluation:** [`MODEL_CARD.md`](MODEL_CARD.md) · [`docs/evaluation/sample-complaints.json`](docs/evaluation/sample-complaints.json) · [`docs/evaluation/latest-results.json`](docs/evaluation/latest-results.json)
 
 **Chennai Civic Intelligence** is an AI-powered smart civic grievance intake, triage, and urban analytics platform built for Chennai residents. Citizens can speak or type civic issues naturally in **Tamil, English, or Tanglish** (e.g., *"Anna Nagar la road full ah potholes irukku"*), and our **Adaption Labs** inference stack (**Qwen 3.5 397B · `stack/qwen3-5-397b-1`**) converts everyday speech into structured, verified municipal routing records in seconds.
 
@@ -24,6 +28,17 @@
 - **Duplicate Report Detection**: Automatically alerts citizens when open complaints of the same category already exist in the same Chennai locality.
 - **Human-in-the-Loop Verification**: Citizens see the AI confidence score, sentiment, and model rationale—and can edit any field before submitting.
 - **Real-Time Spatial & Executive Analytics**: Interactive **Leaflet + OpenStreetMap** Chennai heatmap + **6 Recharts visualizations** + **CSV export** in a separated Administration Console.
+
+---
+
+## Hackathon Demo Video
+
+Watch the end-to-end live walkthrough recorded directly on **https://chennai-civic-intelligence.vercel.app/**:
+
+- **Standard Captioned Demo (`1280×720`, 61s):** [`docs/demo/chennai-civic-intelligence-demo.mp4`](docs/demo/chennai-civic-intelligence-demo.mp4)
+- **Narrated Voiceover Demo (`1280×720`, 77s):** [`docs/demo/chennai-civic-intelligence-demo-with-audio.mp4`](docs/demo/chennai-civic-intelligence-demo-with-audio.mp4)
+
+<video src="docs/demo/chennai-civic-intelligence-demo.mp4" controls width="100%"></video>
 
 ---
 
@@ -159,6 +174,10 @@ chennai-civic-intelligence/
 │   ├── complaints.ts                   # GET & POST complaints collection
 │   └── health.ts                       # GET /api/health -> AI & Supabase readiness
 ├── docs/
+│   ├── banner.png                      # README header banner
+│   ├── demo/                           # Narrated 720p MP4 hackathon demo & voiceover
+│   ├── evaluation/                     # Reproducible multilingual benchmark & latest results
+│   ├── metrics/                        # Adaption Labs training curves & AutoScientist Win Rate
 │   └── screenshots/                    # Live deployment screenshots for documentation
 ├── shared/
 │   ├── aiParser.ts                     # Re-exports api/_lib/aiParser for frontend & Vitest
@@ -225,3 +244,13 @@ npm run build       # Production Vite bundle check
 - **`POST /api/analyze`**: Validates `{ complaintText, language?, locality?, streetName?, landmark? }`, invokes Adaption Labs `stack/qwen3-5-397b-1`, and returns `{ analysis, meta }` or structured error codes (`VALIDATION_ERROR`, `AI_NOT_CONFIGURED`, `AI_TIMEOUT`, `AI_UPSTREAM_ERROR`, `AI_INVALID_RESPONSE`).
 - **`GET /api/complaints` & `POST /api/complaints`**: Lists or creates complaints with attached images and initial timeline entries in Supabase PostgreSQL.
 - **`GET /api/complaints/:referenceNumber` & `PATCH /api/complaints/:referenceNumber`**: Looks up a complaint by `CCI-2026-XXXXXX` or persists administrative corrections and status updates.
+
+---
+
+## Model Card, Training Metrics & Reproducibility
+
+Full model documentation, Adaption Labs instruction fine-tuning telemetry (`Train/Loss`, `Validation/Loss`, Learning Rate `1e-5 → 1e-6`, Gradient Norm over `1,400` steps, and **AutoScientist Win Rate**: `base 58` vs `adapted 42`), and end-to-end reproduction commands (`npm test`, `npm run eval:ai`) are documented in **[MODEL_CARD.md](MODEL_CARD.md)**.
+
+| Loss (`Train/Loss` vs `Validation/Loss`) | AutoScientist Win Rate |
+| :---: | :---: |
+| ![Training and Validation Loss](docs/metrics/training-validation-loss.png) | ![AutoScientist Win Rate](docs/metrics/autoscientist-win-rate.png) |
