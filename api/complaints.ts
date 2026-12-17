@@ -6,8 +6,8 @@ import {
   ISSUE_CATEGORIES,
   URGENCY_LEVELS,
   resolveDepartmentForCategory,
-} from '../shared/civic';
-import { getSupabaseServerClient } from './_lib/supabase';
+} from './_lib/civic.js';
+import { getSupabaseServerClient } from './_lib/supabase.js';
 
 const CreateComplaintSchema = z.object({
   complaint_text: z.string().trim().min(5).max(2500),

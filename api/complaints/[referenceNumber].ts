@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { COMPLAINT_STATUSES, ISSUE_CATEGORIES, URGENCY_LEVELS, resolveDepartmentForCategory } from '../../shared/civic';
-import { getSupabaseServerClient } from '../_lib/supabase';
+import { COMPLAINT_STATUSES, ISSUE_CATEGORIES, URGENCY_LEVELS, resolveDepartmentForCategory } from '../_lib/civic.js';
+import { getSupabaseServerClient } from '../_lib/supabase.js';
 
 const AdminPatchSchema = z.object({
   issue_category: z.enum(ISSUE_CATEGORIES).optional(),

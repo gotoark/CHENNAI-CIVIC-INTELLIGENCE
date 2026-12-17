@@ -1,12 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { AnalyzeRequestSchema } from '../shared/civic';
+import { AnalyzeRequestSchema } from './_lib/civic.js';
 import {
   ADAPTION_ENDPOINT,
   ADAPTION_MODEL_ID,
   buildCivicAnalysisPrompt,
   extractTextFromAdaptionResponse,
   parseAndValidateAIJson,
-} from '../shared/aiParser';
+} from './_lib/aiParser.js';
 
 const API_TIMEOUT_MS = 25000;
 
