@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 33% 98%;
+    --foreground: 215 57% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 57% 18%;
+    --primary: 215 57% 18%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 207 76% 38%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 20% 42%;
+    --accent: 42 100% 47%;
+    --accent-foreground: 215 57% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 25% 88%;
+    --input: 214 25% 86%;
+    --ring: 207 76% 38%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[#F7F9FC] text-slate-900 font-sans;
+  }
+}
+
+/* Leaflet map container polish */
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 10px 25px -5px rgba(20, 43, 74, 0.15);
+  border: 1px solid #e2e8f0;
+}
